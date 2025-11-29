@@ -22,4 +22,44 @@ def weather_graph():
     
     your task is to read data from a file 'weather.txt' and draw the graphs accordingly.
     """
-     
+
+    weather_data = {}
+    weeks_info = []
+
+
+    attributes = ["RAIN", "CLOUDS", "WIND", "SUN"]
+    symbols = ["🌧️", "☁️", "🍃", "☀️"]
+
+
+    with open("weather.txt", "r") as f:
+        file = f.read()
+        lines = file.splitlines()
+        lines = lines[1:]
+
+    for line in lines:
+        line = line.strip()
+        if line == "---":
+            if weather_data:
+                weeks_info.append(weather_data)
+                weather_data = {}
+            continue
+        if ":" in line:
+            day, percentage = line.split(":")
+            weather_data[day.strip()] = int(percentage.strip())
+    if weather_data:
+        weeks_info.append(weather_data)
+
+    for week_number in range(len(weeks_info)):
+            week = weeks_info[week_number]
+            attribute = attributes[week_number]
+            symbol = symbols[week_number]
+            print(f"\nWEEK {week_number + 1}: {attribute}")
+            for day, percentage in week.items():
+                calculation = percentage // 10
+                conversion = symbol * calculation
+                print (f"{day}: {conversion}")
+
+
+
+weather_graph()
+    
